@@ -1,0 +1,11 @@
+name: Ý tưởng
+description: Muốn thêm hoặc đổi gì đó
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "**Repo này công khai.** Đừng nhắc tên khách hàng, dự án hay dữ liệu công ty."
+  - type: textarea
+    id: y-tuong
+    attributes: {label: Bạn muốn gì, description: Vấn đề đang gặp và cách bạn nghĩ tới.}
+    validations: {required: true}

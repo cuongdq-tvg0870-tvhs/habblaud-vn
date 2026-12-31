@@ -1,0 +1,208 @@
+{
+  "officeName": "Văn phòng của tôi",
+  "agentMode": "per-agent",
+  "nameStyle": "agent",
+  "core": {
+    "restroom": false,
+    "loungeAsResort": true,
+    "minimal": true,
+    "city": true
+  },
+  "parentDirs": [
+    "/duong-dan/toi/du-an"
+  ],
+  "rooms": [
+    {
+      "id": "lead",
+      "name": "Operations",
+      "style": "ops"
+    },
+    {
+      "id": "pm",
+      "name": "① Planning",
+      "style": "kanban",
+      "match": [
+        "planner*",
+        "Plan"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "① Research",
+      "style": "library",
+      "match": [
+        "Explore",
+        "web-fetch",
+        "claude-code-guide",
+        "junior-ops",
+        "junior-data"
+      ]
+    },
+    {
+      "id": "dev",
+      "name": "② Engineering",
+      "style": "hacker",
+      "match": [
+        "coder*",
+        "general-purpose",
+        "junior-dev",
+        "junior-shopify"
+      ]
+    },
+    {
+      "id": "mkt",
+      "name": "② Marketing",
+      "match": [
+        "marketer",
+        "junior-writer",
+        "junior-ecom",
+        "junior-docs"
+      ],
+      "style": "studio"
+    },
+    {
+      "id": "qa",
+      "name": "③ Quality Assurance",
+      "style": "lab",
+      "match": [
+        "reviewer*",
+        "tester*",
+        "ads-verifier",
+        "ux-auditor",
+        "junior-checker",
+        "junior-ads"
+      ]
+    },
+    {
+      "id": "layoff",
+      "name": "Layoff"
+    },
+    {
+      "id": "resort",
+      "name": "Resort 🏖"
+    }
+  ],
+  "roomForMain": "lead",
+  "defaultRoom": "dev",
+  "boss": {
+    "name": "Đại ca",
+    "title": "PO"
+  },
+  "lifecycle": {
+    "resortAfterIdleHours": 72,
+    "layoffAfterDays": 15,
+    "resortMax": 20,
+    "layoffMax": 12,
+    "subagentResortHours": 24
+  },
+  "zones": [
+    {
+      "name": "Dự án A",
+      "match": [
+        "repo-a",
+        "repo-b*"
+      ]
+    },
+    {
+      "name": "Dự án C",
+      "match": [
+        "repo-c"
+      ]
+    },
+    {
+      "name": "Khác",
+      "match": [
+        "*"
+      ]
+    }
+  ],
+  "roles": {
+    "lead": "Project Lead",
+    "planner": "Solution Architect",
+    "Plan": "Planning Analyst",
+    "coder": "Software Engineer",
+    "general-purpose": "Support Engineer",
+    "marketer": "Marketing Specialist",
+    "reviewer": "QA Lead",
+    "ads-verifier": "Ads Analyst",
+    "ux-auditor": "UX Designer",
+    "Explore": "Research Analyst",
+    "web-fetch": "Web Researcher",
+    "claude-code-guide": "Claude Code Advisor",
+    "statusline-setup": "DevOps Engineer",
+    "tester*": "QA Tester",
+    "router": "Dispatcher",
+    "coder-*": "Engineer",
+    "planner-*": "Architect",
+    "reviewer-*": "Reviewer",
+    "workflow-subagent": "Workflow Assistant",
+    "junior-dev": "Junior Engineer",
+    "junior-writer": "Content Writer",
+    "junior-checker": "QA Intern",
+    "junior-shopify": "Junior Shopify",
+    "junior-ecom": "E-commerce Assistant",
+    "junior-ads": "Ads Assistant",
+    "junior-ops": "Ops Assistant",
+    "junior-data": "Data Assistant",
+    "junior-docs": "Technical Writer"
+  },
+  "roleRules": {
+    "lead": "Phiên chính: nhận việc từ Đại ca, tự làm task nhỏ, giao task vừa/lớn cho PM/Dev/QA",
+    "planner*": "Lập kế hoạch task lớn, không viết code (opus)",
+    "coder*": "Thi công + tự viết, chạy test (sonnet)",
+    "reviewer*": "Duyệt cuối, ra phán quyết CHỐT/CẦN SỬA/CHẶN (opus)",
+    "ads-verifier": "Soát nghiệp vụ quảng cáo khi review",
+    "ux-auditor": "Soát UI/UX, chỉ đọc",
+    "Explore": "Tìm kiếm nhanh trong code, chỉ đọc",
+    "general-purpose": "Trợ lý đa năng",
+    "web-fetch": "Đọc trang web",
+    "marketer": "Nội dung marketing: landing, copy, SEO, email, tracking (sonnet)",
+    "junior-dev": "Việc nhỏ rõ ràng do senior giao, sửa 1–3 file (haiku)",
+    "junior-writer": "Viết nháp copy/nội dung theo brief (haiku)",
+    "junior-checker": "Chỉ đọc: chạy test/typecheck, báo kết quả (haiku)",
+    "junior-shopify": "Việc nhỏ trên theme Shopify, theme check (haiku)",
+    "junior-ecom": "Mô tả/mapping/đối chiếu sàn TMĐT trên file (haiku)",
+    "junior-ads": "Tra số liệu MB, chỉ đọc (haiku)",
+    "junior-ops": "Đọc log/vận hành, chỉ đọc (haiku)",
+    "junior-data": "Tổng hợp số liệu từ file, soạn SQL SELECT (haiku)",
+    "junior-docs": "README/hướng dẫn/mô tả PR/dịch (haiku)"
+  },
+  "activeAgents": [
+    "planner",
+    "coder",
+    "marketer",
+    "reviewer",
+    "ads-verifier",
+    "ux-auditor",
+    "Explore",
+    "Plan",
+    "general-purpose",
+    "web-fetch",
+    "claude-code-guide",
+    "statusline-setup",
+    "junior-dev",
+    "junior-writer",
+    "junior-checker",
+    "junior-shopify",
+    "junior-ecom",
+    "junior-ads",
+    "junior-ops",
+    "junior-data",
+    "junior-docs"
+  ],
+  "leadLabel": "Project Lead",
+  "workHours": {
+    "tz": "Asia/Ho_Chi_Minh",
+    "start": 8,
+    "end": 18,
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  }
+}

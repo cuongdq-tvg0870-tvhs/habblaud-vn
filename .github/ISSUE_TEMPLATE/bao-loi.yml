@@ -1,0 +1,20 @@
+name: Báo lỗi
+description: Có gì đó chạy sai
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Repo này công khai.** Đừng dán nội dung phiên thật, khoá, tên khách hàng hay dữ liệu công ty. Lỗ hổng bảo mật thì báo riêng ở tab Security."
+  - type: textarea
+    id: mo-ta
+    attributes: {label: Chuyện gì xảy ra, description: Kèm các bước làm lại lỗi và điều bạn mong đợi.}
+    validations: {required: true}
+  - type: input
+    id: moi-truong
+    attributes: {label: Máy và phiên bản Node, placeholder: "macOS 15, Node 24.1"}
+  - type: checkboxes
+    id: an-toan
+    attributes:
+      label: Kiểm trước khi gửi
+      options:
+        - {label: "Ảnh và log đã che hoặc chỉ dùng dữ liệu mẫu", required: true}
